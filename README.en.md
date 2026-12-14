@@ -7,7 +7,7 @@
 
 **Fortuna Industries** brings together PC gaming projects led by **Elps**. We build Windows tools for hardware detection, graphics settings and crash diagnosis. Our first question is how far Pascal GPUs can go once we identify exactly where startup fails.
 
-> **Closed testing · J 3.2**  
+> **Closed testing · J 3.2**<br>
 > Our GTX 1080 passed the Shader Model 6.6 check. The game still crashes. We have yet to verify stable gameplay or measure in-world frame rates. This repository contains project notes and test reports only.
 
 ## Projects
