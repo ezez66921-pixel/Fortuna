@@ -1,36 +1,52 @@
-<div align="center">
-  <img src="./fortuna.png" width="116" alt="Fortuna">
-  <h1>Fortuna</h1>
-  <strong>How far can your GTX still go?</strong>
-  <p><a href="README.md">Русский</a> · <a href="TESTS.md">Test results</a> · <a href="https://github.com/ezez66921-pixel/Fortuna/issues/new/choose">Report a problem</a></p>
-</div>
+![Fortuna by Elps](assets/fortuna.svg)
 
-**Fortuna** is an independent development project led by Elps. We build PC tools and launchers, work on graphics and game compatibility, and diagnose crashes on real hardware.
+<p align="center"><a href="README.md">Русский</a>　 ·　 <b>English</b>　 ·　 <a href="TESTS.md">Test notes</a>　 ·　 <a href="TESTS.md#ports">GTX and RTX</a>　 ·　 <a href="https://github.com/ezez66921-pixel/Fortuna/issues/new/choose">Report an issue</a></p>
 
-Our flagship project, **Fortuna J**, is an unofficial effort to bring GTA VI to PCs with older graphics cards. We are starting with GeForce GTX 10. Our goal is a repeatable drive across the city on Pascal, including after a restart.
+# GTA VI on a GTX 1060. A drive with Elps
 
-## Road to stable gameplay on Pascal · 30 / 100
+**Fortuna** is an independent development project led by Elps. We build PC tools, work on graphics and investigate game compatibility. Our flagship project brings GTA VI to older NVIDIA hardware.
 
-![30 of 100 milestone points](progress.svg)
+**On 13 December 2026, Elps reached the open world on a GTX 1060 6 GB.** Our founder recorded a 7 minute 30 second drive on experimental build A. We measured 7,570 frame intervals.
 
-**Closed testing · J 3.2 · 14 December 2026**<br>
-Our GTX 1080 passed DirectX checks and reached graphics pipeline creation. All four J 3.1 runs crashed. J 3.2 tests a single GPU queue. The next milestone is to load the world and take control of the character.
+![Elps on GTX 1060. Average 16.82 FPS, 1% low 4.34 FPS, longest frame 1.32 seconds](assets/drive.svg)
 
-[Scoring](TESTS.md#score) · [GTX and RTX reference results](TESTS.md#ports)
+One two-minute segment averaged **20.76 FPS**. The final three minutes averaged **14.26 FPS**. Across the drive, 23 frames took over 250 ms, including two that lasted over a second. Detailed textures sometimes arrived late while driving.
 
-This repository contains progress reports and test plans. It does not distribute game files or installers.
+[Drive analysis](TESTS.md#drive)　·　[Frame intervals in CSV](results/gtx1060-a.csv)
 
-## Projects
+## Road to stable gameplay on Pascal　 ·　 50 / 100
 
-**Fortuna Launcher** detects NVIDIA hardware, recommends one of four profiles and keeps a separate shader cache for each GPU. We plan to reuse the hardware checks in future projects.
+![50 milestone points out of 100](progress.svg)
 
-**Fortuna J** is an unofficial GTA VI compatibility experiment for Windows based on VODKA and larp. In J 3.1 the system runtime reported Shader Model 6.5 on our GTX 1080. A second check with Agility SDK 620 confirmed 6.6. The game then progressed to graphics pipeline creation, where one of four runs reported a GPU hang.
+**Next milestone — a ten-minute city drive without a crash.** The [score](TESTS.md#score) tracks achievements across builds. The earlier GTX 1060 result has yet to be reproduced on the GTX 1080 with J 3.1.
 
-In J 3.2 the Reserve preset puts graphics and compute work on the same queue. We still need to compare it with J 3.1 on the same PC. [Read the test notes](TESTS.md).
+| Area | Completed | Next test |
+| --- | --- | --- |
+| **Fortuna J** | The Agility SDK 620 check confirmed Shader Model 6.6 on GTX 1080. | Try one GPU queue for graphics and compute in J 3.2. |
+| **Fortuna Launcher** | Hardware detection, four presets, separate GPU caches and launch logs. | Compare runs using the same preset and driver. |
+| **Performance** | Recorded the drive and investigated four crashes on a second PC. | Repeat one route three times, then try another Pascal GPU. |
+
+## Test journal
+
+<details>
+<summary><b>14 December · J 3.2 · Why test a single GPU queue?</b></summary>
+
+All four J 3.1 runs on the GTX 1080 crashed. DirectX confirmed a GPU hang in one run. The other three remain unexplained. J 3.2 uses one queue in the Reserve preset. [Results and next test](TESTS.md#gtx1080).
+
+</details>
+
+<details>
+<summary><b>13 December · Build A · Understanding the FPS counter</b></summary>
+
+Elps observed around 15 base FPS and 30 with frame generation in the city, and 20 and 40 outside it. Locations were not timestamped. The chart above counts base frames only.
+
+</details>
 
 ## Contribute
 
-If you have a test build, [report a problem](https://github.com/ezez66921-pixel/Fortuna/issues/new/choose) in English or Russian. Include the last thing you saw and the error code. Remove personal paths and usernames. Please keep game files, saves and full logs private.
+Testing is closed. This repository contains reports and plans. No game files or installers are included.
+
+If you have a test build, [report an issue](https://github.com/ezez66921-pixel/Fortuna/issues/new/choose) in English or Russian. Include the GPU, driver, build, preset and last event before the crash. Remove private paths and usernames. Keep full logs and game files private.
 
 ## Credits
 
