@@ -1,14 +1,24 @@
 <div align="center">
   <img src="./fortuna.png" width="116" alt="Fortuna">
-  <h1>Fortuna Industries</h1>
-  <strong>PC gaming tools, starting with the GeForce GTX 10 series</strong>
-  <p><a href="README.md">Русский</a> · <a href="TESTS.md">Test results</a> · <a href="https://github.com/ezez66921-pixel/Fortuna-Industries/issues/new/choose">Report a problem</a></p>
+  <h1>Fortuna</h1>
+  <strong>How far can your GTX still go?</strong>
+  <p><a href="README.md">Русский</a> · <a href="TESTS.md">Test results</a> · <a href="https://github.com/ezez66921-pixel/Fortuna/issues/new/choose">Report a problem</a></p>
 </div>
 
-**Fortuna Industries** brings together PC gaming projects led by **Elps**. We build Windows tools for hardware detection, graphics settings and crash diagnosis. Our first question is how far Pascal GPUs can go once we identify exactly where startup fails.
+**Fortuna** is an independent development project led by Elps. We build PC tools and launchers, work on graphics and game compatibility, and diagnose crashes on real hardware.
 
-> **Closed testing · J 3.2**<br>
-> Our GTX 1080 passed the Shader Model 6.6 check. The game still crashes. We have yet to verify stable gameplay or measure in-world frame rates. This repository contains project notes and test reports only.
+Our flagship project, **Fortuna J**, is an unofficial effort to bring GTA VI to PCs with older graphics cards. We are starting with GeForce GTX 10. Our goal is a repeatable drive across the city on Pascal, including after a restart.
+
+## Road to stable gameplay on Pascal · 30 / 100
+
+![30 of 100 milestone points](progress.svg)
+
+**Closed testing · J 3.2 · 14 December 2026**<br>
+Our GTX 1080 passed DirectX checks and reached graphics pipeline creation. All four J 3.1 runs crashed. J 3.2 tests a single GPU queue. The next milestone is to load the world and take control of the character.
+
+[Scoring](TESTS.md#score) · [GTX and RTX reference results](TESTS.md#ports)
+
+This repository contains progress reports and test plans. It does not distribute game files or installers.
 
 ## Projects
 
@@ -20,12 +30,12 @@ In J 3.2 the Reserve preset puts graphics and compute work on the same queue. We
 
 ## Contribute
 
-If you have a test build, [report a problem](https://github.com/ezez66921-pixel/Fortuna-Industries/issues/new/choose) in English or Russian. Include the last thing you saw and the error code. Remove personal paths and usernames. Please keep game files, saves and full logs private.
+If you have a test build, [report a problem](https://github.com/ezez66921-pixel/Fortuna/issues/new/choose) in English or Russian. Include the last thing you saw and the error code. Remove personal paths and usernames. Please keep game files, saves and full logs private.
 
 ## Credits
 
-Elps founded Fortuna Industries and leads development. OpenAI Codex assists with launcher development, testing and log analysis.
+Elps founded Fortuna and leads development. OpenAI Codex assists with launcher development, testing and log analysis.
 
 Our test build uses skuza’s VODKA fork of larp, cicicitroen’s GTX 10 pack and JamieTheAnything’s MeshEmu. The pack carries fixes from VIctory-Hydra, AMRIATO and darner-nomesh-patch. Thanks to GIMZZY, SpaYco and the OceanDrive community.
 
-Fortuna Industries is independent of Rockstar Games, Take-Two, NVIDIA and the upstream developers. Please report Fortuna issues here.
+Fortuna is independent of Rockstar Games, Take-Two, NVIDIA and the upstream developers. Please report Fortuna issues here.
